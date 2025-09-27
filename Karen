@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida - Minimalista ATS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            line-height: 1.5;
+            color: #2c3e50;
+            background: #ffffff;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 25mm 20mm;
+        }
+        
+        .header {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .name {
+            font-size: 26px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+        
+        .title {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 18px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 11px;
+            color: #5a6c7d;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .contact-label {
+            font-weight: 500;
+            color: #34495e;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-left: 3px solid #95a5a6;
+            margin-bottom: 18px;
+        }
+        
+        .content-item {
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f2f6;
+            page-break-inside: avoid;
+        }
+        
+        .content-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            font-size: 12px;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        .item-date {
+            font-size: 10px;
+            color: #7f8c8d;
+            font-weight: 500;
+            background: #ecf0f1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+        
+        .item-institution {
+            font-size: 11px;
+            color: #5a6c7d;
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+        
+        .item-description {
+            font-size: 11px;
+            color: #34495e;
+            line-height: 1.5;
+        }
+        
+        .profile-summary {
+            background: #f8f9fa;
+            padding: 18px 20px;
+            border-left: 3px solid #bdc3c7;
+            margin-bottom: 25px;
+            font-size: 11px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .skill-category {
+            background: #fdfdfd;
+            padding: 15px;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+        }
+        
+        .skill-category-title {
+            font-weight: 600;
+            font-size: 11px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        .skill-list {
+            font-size: 10px;
+            color: #5a6c7d;
+            line-height: 1.5;
+        }
+        
+        .objectives-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .objectives-list li {
+            font-size: 11px;
+            color: #34495e;
+            line-height: 1.5;
+            margin-bottom: 6px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .objectives-list li::before {
+            content: "▸";
+            color: #95a5a6;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        
+        .highlight-box {
+            background: #f4f6f7;
+            border: 1px solid #d5dbdb;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        .highlight-title {
+            font-weight: 600;
+            font-size: 11px;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+        
+        .footer-note {
+            text-align: center;
+            font-size: 10px;
+            color: #7f8c8d;
+            margin-top: 35px;
+            padding-top: 15px;
+            border-top: 1px solid #e8e8e8;
+            font-weight: 500;
+        }
+        
+        /* Palabras clave ocultas para ATS */
+        .keywords {
+            position: absolute;
+            left: -10000px;
+            top: -10000px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        
+        @media print {
+            body {
+                padding: 15mm;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .content-item {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .item-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+            
+            .item-date {
+                margin-left: 0;
+                align-self: flex-start;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Palabras clave para ATS -->
+    <div class="keywords">
+        logística coordinación procesos cadena suministro transporte distribución 
+        inventarios almacén SENA ingeniería industrial UNAD liderazgo vocera 
+        trabajo equipo comunicación planificación organización optimización
+    </div>
+
+    <header class="header">
+        <h1 class="name">[TU NOMBRE COMPLETO]</h1>
+        <p class="title">Tecnóloga en Coordinación de Procesos Logísticos<br>Estudiante de Ingeniería Industrial</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <span class="contact-label">Email:</span> [tu.email@ejemplo.com]
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Teléfono:</span> [+57 XXX XXX XXXX]
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">Ubicación:</span> [Ciudad, Departamento]
+            </div>
+            <div class="contact-item">
+                <span class="contact-label">LinkedIn:</span> [linkedin.com/in/tu-perfil]
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2 class="section-title">Perfil Profesional</h2>
+            <div class="profile-summary">
+                Tecnóloga en formación especializada en Coordinación de Procesos Logísticos con sólida base en Ingeniería Industrial. 
+                Experiencia demostrada en liderazgo académico como vocera estudiantil y competencias desarrolladas en trabajo colaborativo, 
+                comunicación efectiva y gestión organizacional. Enfocada en la aplicación práctica de conocimientos en cadena de suministro, 
+                transporte y distribución. Capacidad comprobada para gestionar múltiples responsabilidades académicas manteniendo 
+                excelencia en rendimiento y liderazgo grupal.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Formación Académica</h2>
+            
+            <article class="content-item">
+                <div class="item-header">
+                    <h3 class="item-title">Tecnología en Coordinación de Procesos Logísticos</h3>
+                    <span class="item-date">En curso</span>
+                </div>
+                <p class="item-institution">SENA - Servicio Nacional de Aprendizaje</p>
+                <div class="highlight-box">
+                    <div class="highlight-title">Rol de Liderazgo:</div>
+                    <div>Vocera de la Ficha Académica - Representación oficial del grupo estudiantil</div>
+                </div>
+            </article>
+
+            <article class="content-item">
+                <div class="item-header">
+                    <h3 class="item-title">Ingeniería Industrial</h3>
+                    <span class="item-date">4to Semestre</span>
+                </div>
+                <p class="item-institution">UNAD - Universidad Nacional Abierta y a Distancia</p>
+            </article>
+
+            <article class="content-item">
+                <div class="item-header">
+                    <h3 class="item-title">Bachiller Académico</h3>
+                    <span class="item-date">2022</span>
+                </div>
+                <p class="item-institution">[Nombre de la Institución Educativa]</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Certificaciones</h2>
+            
+            <article class="content-item">
+                <div class="item-header">
+                    <h3 class="item-title">Fundamentos en Logística, Transporte y Distribución</h3>
+                    <span class="item-date">2024</span>
+                </div>
+                <p class="item-institution">[Institución Certificadora]</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Experiencia de Liderazgo</h2>
+            
+            <article class="content-item">
+                <div class="item-header">
+                    <h3 class="item-title">Vocera de Ficha Académica</h3>
+                    <span class="item-date">Actual</span>
+                </div>
+                <p class="item-institution">SENA - Programa Tecnología en Coordinación de Procesos Logísticos</p>
+                <div class="item-description">
+                    • Representación oficial del grupo académico ante coordinadores y docentes<br>
+                    • Facilitación de comunicación bidireccional entre estudiantes y cuerpo docente<br>
+                    • Gestión y resolución de situaciones académicas y administrativas<br>
+                    • Coordinación de actividades grupales y proyectos colaborativos
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Competencias Profesionales</h2>
+            
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Técnicas</h3>
+                    <div class="skill-list">
+                        Coordinación procesos logísticos<br>
+                        Gestión cadena suministro<br>
+                        Transporte y distribución<br>
+                        Análisis procesos industriales<br>
+                        Optimización operaciones<br>
+                        Control inventarios
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Interpersonales</h3>
+                    <div class="skill-list">
+                        Liderazgo y representación<br>
+                        Trabajo en equipo<br>
+                        Comunicación efectiva<br>
+                        Escucha activa<br>
+                        Resolución conflictos<br>
+                        Facilitación grupal
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3 class="skill-category-title">Organizacionales</h3>
+                    <div class="skill-list">
+                        Gestión del tiempo<br>
+                        Planificación estratégica<br>
+                        Organización tareas<br>
+                        Resolución problemas<br>
+                        Adaptabilidad<br>
+                        Orientación resultados
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Logros Destacados</h2>
+            
+            <article class="content-item">
+                <h3 class="item-title">Gestión Académica Dual Exitosa</h3>
+                <div class="item-description">
+                    Equilibrio exitoso entre formación técnica especializada (SENA) y educación universitaria (UNAD) 
+                    mediante optimización de tiempo, planificación estratégica y asignación sistemática de tareas. 
+                    Demostración práctica de capacidades de gestión múltiple, autodisciplina y orientación sostenida a resultados.
+                </div>
+            </article>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Objetivos Profesionales</h2>
+            
+            <ul class="objectives-list">
+                <li>Aplicar conocimientos especializados en coordinación logística en empresa reconocida del sector</li>
+                <li>Desarrollar experiencia práctica en optimización de procesos y gestión integral de cadena de suministro</li>
+                <li>Contribuir al crecimiento organizacional mediante implementación de soluciones logísticas innovadoras</li>
+                <li>Continuar formación profesional en gestión industrial y desarrollo de competencias de liderazgo</li>
+                <li>Obtener certificaciones internacionales en Supply Chain Management y metodologías de mejora continua</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer-note">
+        <strong>Referencias disponibles bajo solicitud</strong><br>
+        Disponibilidad inmediata para prácticas profesionales y oportunidades laborales
+    </footer>
+</body>
+</html>
